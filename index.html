@@ -1,274 +1,597 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Chaitanya Bagul | Portfolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .glass { background: rgba(255,255,255, .07); backdrop-filter: blur(14px); border: 1.5px solid rgba(255,255,255,0.12);}
-    .avatar {
-      width: 124px;   /* Increased from 84px */
-      height: 124px;  /* Increased from 84px */
-      object-fit: cover;
-      border-radius: 9999px;
-      border: 3px solid #60a5fa;
-      box-shadow: 0 2px 16px rgba(37,99,235,0.2);
-      margin-right: 24px; /* Slightly increased margin */
-      z-index: -4;
-    }
-    .tooltip {
-      position: absolute;
-      left: 105%; top: 50%; transform: translateY(-50%);
-      min-width: 260px;
-      z-index: 0;
-      background: rgba(30, 41, 59, 0.98);
-      border-radius: 1rem;
-      box-shadow: 0 2px 14px rgba(10,20,54,0.18);
-      color: #f0f4f9;
-      padding: 1.1rem 1.1rem 1rem 1.1rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s, transform 0.33s;
-      font-size: 0.97rem;
-      font-family: inherit;
-      border: 1.2px solid #334155;
-    }
-    .project-title:hover + .tooltip, .project-title:focus + .tooltip, .tooltip:hover {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(-50%) scale(1.04);
-      z-index: 10000;
-    }
-    .github-btn {
-      background: linear-gradient(90deg,#2563eb 60%,#38bdf8 100%);
-      border-radius: 0.6rem;
-      padding: .3rem .7rem .3rem .65rem;
-      color: #fff;
-      font-weight: 500;
-      display: inline-flex;
-      gap: 6px;
-      align-items: center;
-      font-size: 0.97rem;
-      margin-top: 0.6rem;
-      box-shadow: 0 2px 8px rgba(37,99,235,0.18);
-      transition: background 0.18s;
-      text-decoration: none;
-      z-index: 10000;
-    }
-    .github-btn:hover {
-      background: linear-gradient(90deg,#1e293b 70%,#1d4ed8 100%);
-      color: #fff;
-      box-shadow: 0 4px 20px rgba(17,24,39,0.18);
-      z-index: 10000;
-    }
-    @media (max-width:640px){
-      .tooltip { left: 0; top: 105%; min-width: 95vw;}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaitanya Bagul, AI engineer</title>
+<meta name="claude:search" content="A personal portfolio site for an AI engineer working toward forward-deployed engineering. Visitors switch between tabs for AI engineering, ML engineering, data science and skills, with ranked project cards that tilt in 3D and show an illustration when you hover a project name. It reads like a developer portfolio or resume website with a cobalt hero and an animated 3D network.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfbfd,#080b18);--ink:light-dark(#0c1024,#eef0ff);--mute:light-dark(#4a5170,#a9b0d6);
+--card:light-dark(#ffffff,#10152b);--line:light-dark(#dfe3f2,#262d52);
+--co:#2340ff;--co2:light-dark(#1a2fd0,#3a55ff);--hero:light-dark(#0b1230,#070b1f);
+--acc:#ff5b3a;--mint:light-dark(#0a9f6a,#57e3a8);--chip:light-dark(#eef1ff,#18204a);
+--m-line:96 120 230;--m-dot:70 96 230;--m-hot:255 91 58;--m-base:.1;--m-bdot:.2;--m-op:.7;
+--h-line:150 170 255;--h-dot:235 240 255;--h-hot:255 91 58}
+@media(prefers-color-scheme:dark){:root{--m-line:124 146 250;--m-dot:150 172 255;--m-base:.26;--m-bdot:.4;--m-op:1}}
+:root[data-theme=light]{--m-line:96 120 230;--m-dot:70 96 230;--m-base:.1;--m-bdot:.2;--m-op:.7}
+:root[data-theme=dark]{--m-line:124 146 250;--m-dot:150 172 255;--m-base:.26;--m-bdot:.4;--m-op:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+#mesh{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:var(--m-op,.5);
+ -webkit-mask-image:radial-gradient(140% 95% at 50% 40%,#0000007a,#000 72%);mask-image:radial-gradient(140% 95% at 50% 40%,#0000007a,#000 72%)}
+body>nav,body>header,body>section,body>footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:64px}
+nav b{font-family:Sora;font-weight:800;font-size:18px;letter-spacing:-.01em;justify-self:center;white-space:nowrap}
+.navgrp{display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:color-mix(in srgb,var(--chip) 72%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);width:fit-content}
+.navgrp a{padding:8px 15px;border-radius:999px;transition:background .3s,color .3s,box-shadow .3s}
+.navgrp a:hover{background:color-mix(in srgb,var(--co) 16%,transparent);color:var(--ink);box-shadow:0 6px 16px -10px var(--co)}
+nav .end{display:flex;justify-content:flex-end;align-items:center;gap:10px}
+nav b i{font-style:normal;color:var(--acc)}
+nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+nav .cta{background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px}
+@media(max-width:640px){nav a:not(.cta){display:none}.navgrp{display:none}nav .wrap{grid-template-columns:1fr auto}nav b{justify-self:start;grid-column:1}}
+
+/* hero */
+.hero{color:#fff;position:relative;overflow:hidden;isolation:isolate;background:
+ radial-gradient(120% 95% at 82% 4%,#2a3cff40,transparent 58%),
+ radial-gradient(95% 75% at 6% 102%,#ff5b3a24,transparent 60%),
+ linear-gradient(170deg,#070b1f 0%,var(--hero) 48%,#05081a 100%)}
+.hero::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-12%;height:58%;z-index:0;pointer-events:none;
+ background:repeating-linear-gradient(90deg,#8ea0ff30 0 1px,transparent 1px 66px),repeating-linear-gradient(0deg,#8ea0ff26 0 1px,transparent 1px 66px);
+ transform:perspective(440px) rotateX(70deg);transform-origin:bottom center;
+ -webkit-mask-image:linear-gradient(to top,#000,transparent 85%);mask-image:linear-gradient(to top,#000,transparent 85%)}
+#hmesh{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero .spot{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--so,0);transition:opacity .5s;
+ background:radial-gradient(300px circle at var(--sx,50%) var(--sy,50%),#ff5b3a26,transparent 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:center;min-height:min(86vh,760px);padding-block:56px}
+.hero h1{font-size:clamp(40px,6.4vw,78px);font-weight:800;letter-spacing:-.02em}
+.hero .role{font-family:Sora;font-size:clamp(19px,2.3vw,26px);font-weight:700;margin:18px 0 10px}
+.hero .role span{background:#fff;color:var(--co);padding:2px 10px;border-radius:8px;margin-right:6px}
+.hero .role em{font-style:normal;color:#ffd9cf}
+.hero p.lede{font-size:18px;max-width:34em;color:#dfe4ff;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.proof{list-style:none;margin:0 0 26px;padding:0;max-width:34em;display:grid;gap:6px}
+.proof li{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:9px 14px 9px 30px;border-radius:14px;border:1px solid transparent;transition:background .3s,border-color .3s,transform .3s}
+.proof li::before{content:"";position:absolute;left:14px;top:19px;width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#c084fc,#e879f9);box-shadow:0 0 0 3px #c084fc24;transition:background .3s,box-shadow .3s}
+.proof b{font-family:Sora;font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#edd9ff;background:#c084fc1f;border:1px solid #c084fc4a;border-radius:999px;padding:3px 11px;transition:background .3s,color .3s,border-color .3s}
+.proof span{font-size:14.5px;color:#cfd6ff}
+.proof li:hover{background:#c084fc14;border-color:#c084fc52;transform:translateX(4px)}
+.proof li:hover::before{background:#e879f9;box-shadow:0 0 0 5px #e879f93d}
+.proof li:hover b{color:#fff;background:#c084fc38;border-color:#e879f980}
+.proof li:hover span{color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .25s}
+.btn.p{background:var(--acc);color:#fff;box-shadow:0 10px 0 -2px #c23b1e}
+.btn.s{border:2px solid #fff6;color:#fff}
+.btn:hover{transform:translateY(-3px)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:40px}
+.stats div{background:#ffffff14;border:1px solid #ffffff26;border-radius:16px;padding:14px}
+.stats b{display:block;font-family:Sora;font-size:clamp(15px,1.75vw,19px);line-height:1.25;margin-bottom:6px}
+.stats span{font-size:13px;color:#cfd6ff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;min-height:0}}
+@media(max-width:460px){.stats{grid-template-columns:1fr}}
+
+.stage{position:relative;height:min(60vh,520px);perspective:900px;overflow:clip}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.cube{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.cube div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 15px/1.2 Sora;border-radius:18px;background:#ffffff1c;border:1.5px solid #ffffffaa;backdrop-filter:blur(4px);color:#fff;padding:10px}
+.cube div:nth-child(1){transform:translateZ(75px)}
+.cube div:nth-child(2){transform:rotateY(90deg) translateZ(75px);background:#ff5b3a55}
+.cube div:nth-child(3){transform:rotateY(180deg) translateZ(75px)}
+.cube div:nth-child(4){transform:rotateY(-90deg) translateZ(75px);background:#57e3a840}
+.cube div:nth-child(5){transform:rotateX(90deg) translateZ(75px)}
+.cube div:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+@keyframes spin{0%{transform:rotateX(-18deg) rotateY(0deg) rotateZ(0deg)}25%{transform:rotateX(72deg) rotateY(90deg) rotateZ(28deg)}50%{transform:rotateX(162deg) rotateY(180deg) rotateZ(0deg)}75%{transform:rotateX(252deg) rotateY(270deg) rotateZ(-28deg)}100%{transform:rotateX(342deg) rotateY(360deg) rotateZ(0deg)}}
+.ring{position:absolute;left:50%;top:50%;width:min(340px,78%);height:auto;aspect-ratio:1;margin:0;translate:-50% -50%;border:1.5px dashed #ffffff55;border-radius:50%;transform:rotateX(72deg);animation:ring 12s linear infinite}
+.ring.b{width:min(400px,80%);height:auto;margin:0;border-color:#ff5b3a88;animation-duration:20s;animation-direction:reverse}
+@keyframes ring{to{transform:rotateX(72deg) rotateZ(360deg)}}
+@media(max-width:860px){.stage{height:340px}.ring{width:min(260px,70%)}.ring.b{width:min(320px,86%)}}
+
+/* sections */
+section.band{padding:clamp(56px,8vw,96px) 0}
+.h2{font-size:clamp(32px,4.4vw,52px);font-weight:800;letter-spacing:-.015em;max-width:18em}
+.sub{color:var(--mute);font-size:18px;max-width:40em;margin:14px 0 0}
+
+/* how I work */
+.fdeband{background:color-mix(in srgb,var(--card) 93%,transparent);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;perspective:1000px}
+.step{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:24px;transform:rotateY(-8deg) rotateX(6deg);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;box-shadow:12px 16px 0 -4px color-mix(in srgb,var(--co) 22%,transparent)}
+.step:hover{transform:rotateY(0) rotateX(0) translateZ(30px);box-shadow:0 22px 40px -12px color-mix(in srgb,var(--co) 45%,transparent)}
+.step b{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--co);color:#fff;font:800 18px Sora;transform:translateZ(30px)}
+.step:nth-child(2) b{background:var(--acc)}.step:nth-child(3) b{background:var(--mint)}.step:nth-child(4) b{background:var(--ink);color:var(--bg)}
+.step h3{font-size:22px;margin:18px 0 8px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}.step{transform:none}}
+
+/* tabs */
+.tabs>input{position:absolute;opacity:0;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 10px;padding:6px;background:var(--chip);border-radius:20px;width:fit-content;max-width:100%}
+.bar label{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 18px;border-radius:14px;font-weight:600;color:var(--mute);transition:background .3s,color .3s,transform .3s}
+.bar label small{font-size:12px;background:var(--line);border-radius:999px;padding:1px 8px;color:var(--ink)}
+.bar label:hover{color:var(--ink)}
+#t-ai:checked~.bar label[for=t-ai],#t-ml:checked~.bar label[for=t-ml],#t-ds:checked~.bar label[for=t-ds],#t-sk:checked~.bar label[for=t-sk]{background:var(--co);color:#fff;transform:translateY(-2px);box-shadow:0 8px 18px -8px var(--co)}
+#t-ai:checked~.bar label[for=t-ai] small,#t-ml:checked~.bar label[for=t-ml] small,#t-ds:checked~.bar label[for=t-ds] small{background:#ffffff33;color:#fff}
+.tabs input:focus-visible~.bar{outline:3px solid var(--acc);outline-offset:3px}
+.panel{display:none}
+#t-ai:checked~.p-ai,#t-ml:checked~.p-ml,#t-ds:checked~.p-ds,#t-sk:checked~.p-sk{display:block}
+.blurb{color:var(--mute);margin:8px 0 26px;font-size:17px}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;perspective:1400px}
+.card{position:relative;transform-style:preserve-3d;animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms)}
+@keyframes rise{from{opacity:0;transform:rotateX(-28deg) translateY(40px) translateZ(-80px)}}
+.face{position:relative;height:100%;background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .2s ease-out,box-shadow .4s,border-color .4s}
+.card:hover{z-index:4}.card:hover .face{box-shadow:0 30px 60px -24px color-mix(in srgb,var(--co) 55%,transparent);border-color:color-mix(in srgb,var(--co) 50%,var(--line))}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--co) 14%,transparent),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover .face::after{opacity:1}
+.top{display:flex;align-items:center;gap:10px;transform:translateZ(20px)}
+.rank{font:800 14px Sora;color:var(--co2)}
+.fde{font-size:12px;font-weight:600;color:var(--mint);border:1.5px solid currentColor;border-radius:999px;padding:2px 10px}
+.face h3{font-size:24px;position:relative;width:fit-content;cursor:help;transform:translateZ(36px)}
+.face h3::after{content:"";display:block;height:3px;width:0;background:var(--acc);border-radius:2px;transition:width .35s}
+.face h3:hover::after,.face h3:focus::after{width:100%}
+.face h3:focus{outline:none}
+.kick{margin:-6px 0 0;font-weight:600;color:var(--co2);font-size:15px;transform:translateZ(24px)}
+.face>p{margin:0;color:var(--mute);font-size:15px}
+.thumb{position:absolute;top:14px;right:14px;width:84px;opacity:.9;transform:translateZ(50px)}
+.peek{position:absolute;left:0;bottom:calc(100% + 12px);z-index:5;width:min(260px,72vw);max-width:calc(100vw - 48px);padding:16px;border-radius:20px;background:var(--co);color:#fff;font:500 14px/1.4 Inter;pointer-events:none;opacity:0;transform-origin:bottom left;transform:perspective(600px) rotateX(-70deg) translateY(10px);transition:opacity .25s,transform .45s cubic-bezier(.2,1.4,.3,1);box-shadow:0 24px 40px -14px #2340ffaa;overflow:hidden;--ln:#ffffffb0;--ac:#fff;--ac2:#ff9a83}
+.peek .art{width:100%;max-width:100%;overflow:hidden}
+.peek em{display:block;font-style:normal;margin-top:8px}
+.face h3:hover .peek,.face h3:focus .peek{opacity:1;transform:perspective(600px) rotateX(0) translateY(0)}
+.mets{display:flex;flex-wrap:wrap;gap:8px;transform:translateZ(18px)}
+.mets div{background:var(--chip);border-radius:12px;padding:8px 12px;flex:1 1 auto}
+.mets b{display:block;font-family:Sora;font-size:16px}
+.mets span{font-size:12px;color:var(--mute)}
+.stack,.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.stack li{font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:2px 8px;color:var(--mute)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:16px;padding-top:6px;transform:translateZ(22px)}
+.links a{font-weight:600;font-size:15px;text-decoration:none;color:var(--acc);min-height:32px;display:inline-flex;align-items:center}
+.links a:hover{text-decoration:underline}
+
+/* svg art */
+.art{width:100%;height:auto;display:block;overflow:visible;--ln:var(--line);--ac:var(--co2);--ac2:var(--acc)}
+.art .ln{fill:none;stroke:var(--ln);stroke-width:2.5;stroke-linecap:round}
+.art .o{opacity:.55}
+.art .ac{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .ac2s{stroke:var(--ac2);stroke-width:3;stroke-linecap:round}
+.art .box{fill:none;stroke:var(--ln);stroke-width:2.5}
+.art .box.ac2,.art .bar.ac2{stroke:var(--ac2);fill:color-mix(in srgb,var(--ac2) 25%,transparent)}
+.art .bar{fill:color-mix(in srgb,var(--ac) 30%,transparent);stroke:var(--ac);stroke-width:2;transform-box:fill-box;transform-origin:bottom;animation:grow 2.4s ease-in-out infinite alternate}
+.art .bar:nth-child(2){animation-delay:.2s}.art .bar:nth-child(3){animation-delay:.4s}.art .bar:nth-child(4){animation-delay:.6s}
+.art .dot,.art .dot circle{fill:var(--ac)}
+.art .ac2f,.art .ac2f circle,.art .ac2f rect{fill:var(--ac2)}
+.art .tx{fill:var(--ac);font:700 12px Sora;text-anchor:middle}.art .tx.w{fill:#fff;font-size:13px}
+.art .dash{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}
+.art .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-in-out infinite}
+.art .spin{transform-origin:60px 70px;animation:sweep 3s ease-in-out infinite alternate}
+@keyframes dash{to{stroke-dashoffset:-24}}
+@keyframes pulse{50%{transform:scale(1.35)}}
+@keyframes grow{from{transform:scaleY(.55)}}
+@keyframes sweep{from{transform:rotate(-70deg)}to{transform:rotate(10deg)}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;perspective:1200px}
+.sg{background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:22px;padding:22px;animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.sg:nth-child(2){animation-delay:.08s}.sg:nth-child(3){animation-delay:.16s}.sg:nth-child(4){animation-delay:.24s}.sg:nth-child(5){animation-delay:.32s}
+.sg h3{font-size:20px;margin-bottom:14px}
+.chips li{background:var(--chip);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:500;transition:transform .25s,background .25s,color .25s}
+.chips li:hover{transform:translateY(-3px) rotateX(12deg);background:var(--co);color:#fff}
+
+/* experience */
+.xp{display:grid;gap:16px;margin-top:36px}
+.job{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;padding:24px;border-radius:22px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 95%,transparent);backdrop-filter:blur(14px);transition:transform .4s}
+.job:hover{transform:translateX(8px)}
+.job h3{font-size:22px}
+.job .where{color:var(--mute);font-size:14px;margin-top:6px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}
+.job li{margin-bottom:6px}
+.job li b{color:var(--ink)}
+@media(max-width:700px){.job{grid-template-columns:1fr;gap:10px}}
+
+footer{color:#fff;padding:72px 0 40px;background:
+ radial-gradient(90% 120% at 90% 0%,#2a3cff3d,transparent 60%),
+ linear-gradient(180deg,#05081a,var(--hero))}
+footer .h2{color:#fff}
+footer p{color:#dfe4ff;font-size:18px;max-width:34em}
+footer .mail{font-family:Sora;font-weight:700;font-size:clamp(20px,3vw,30px);color:#fff;word-break:break-all}
+footer small{display:block;margin-top:48px;color:#b9c2ff}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body class="bg-gradient-to-br from-slate-900 via-gray-900 to-black text-gray-200 font-sans min-h-screen">
+<body>
+<canvas id="mesh" aria-hidden="true"></canvas>
+<nav><div class="wrap"><div class="navgrp"><a href="#how">How I work</a><a href="#work">Projects</a><a href="#xp">Experience</a></div><b>Chaitanya<i>.</i></b><div class="end"><a class="cta" href="#contact">Contact</a></div></div></nav>
 
-  <!-- Navbar with Profile Picture -->
-  <header class="fixed w-full z-50 glass text-gray-200 shadow-lg">
-    <nav class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div class="flex items-center space-x-4">
-        <!-- UPLOAD YOUR PROFILE PICTURE BELOW! Replace 'profile.jpg' with your filename and place image in the same folder -->
-        <img src="profile_pic.JPEG" alt="Profile" class="avatar"/>
-        <h1 class="text-2xl font-bold text-blue-400 tracking-wide">Chaitanya Bagul</h1>
-      </div>
-      <ul class="flex space-x-6 text-sm font-medium">
-        <li><a href="#about" class="hover:text-blue-400">About</a></li>
-        <li><a href="#projects" class="hover:text-blue-400">Projects</a></li>
-        <li><a href="#work" class="hover:text-blue-400">Work Exp</a></li>
-        <li><a href="#skills" class="hover:text-blue-400">Skills</a></li>
-        <li><a href="#current" class="hover:text-blue-400">Current</a></li>
-      </ul>
-    </nav>
-  </header>
+<header class="hero">
+<canvas id="hmesh" aria-hidden="true"></canvas><i class="spot" aria-hidden="true"></i>
+<div class="wrap">
+<div>
+<h1>Chaitanya Bagul</h1>
+<p class="role"><span>AI engineer</span> <em>building toward forward-deployed engineering</em></p>
+<p class="lede">Understands the business context behind real-world problems and turns them into AI solutions that make the work faster, automated and easier for the people living it.</p>
+<ul class="proof">
+<li><b>Novo Nordisk</b><span>Forecasting engine for medicines such as Ozempic</span></li>
+<li><b>Tesco</b><span>£10M+ recovered through agentic financial recovery pipelines</span></li>
+<li><b>SCIKIQ</b><span>Credit risk models for lending decisions</span></li>
+<li><b>Innominds</b><span>Automated ECG analysis pipeline with deep learning</span></li>
+</ul>
+<div class="btns"><a class="btn p" href="#work">See the work</a><a class="btn s" href="https://github.com/elderflamevandle" target="_blank" rel="noopener">GitHub ↗</a><a class="btn s" href="https://www.linkedin.com/in/chaitanya-bagul-664720300/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+<div class="stats">
+<div><b>Agents that act</b><span>LangGraph, MCP, RAG, human review</span></div>
+<div><b>Healthcare and finance</b><span>Bill audits, complaint triage, credit risk</span></div>
+<div><b>Shipped to production</b><span>FastAPI, Docker, Kubernetes, AWS</span></div>
+<div><b>Measured after launch</b><span>LangSmith, Langfuse, calibration</span></div>
+</div>
+</div>
+<div class="stage" aria-hidden="true">
+<canvas id="net"></canvas>
+<div class="ring"></div><div class="ring b"></div>
+<div class="cube"><div>Agents</div><div>Deploy</div><div>ML models</div><div>Data</div><div>RAG</div><div>Evaluate</div></div>
+</div>
+</div>
+</header>
 
-  <!-- Hero Advanced -->
-  <section id="hero" class="h-screen flex flex-col justify-center items-center text-center px-4">
-    <h2 class="text-4xl md:text-6xl font-bold mb-4 text-white drop-shadow-sm">Hi, I'm <span class="text-blue-400">Chaitanya</span></h2>
-    <p class="text-lg md:text-xl max-w-xl text-gray-300 font-medium">
-      <span class="text-blue-400">Generative AI Engineer</span> & Data Scientist building intelligent, scalable systems that combine NLP, ML, and Deep Learning.
-    </p>
-    <a href="#about" class="mt-8 inline-block px-7 py-3 bg-gradient-to-r from-blue-500 to-sky-400 hover:from-blue-700 hover:to-sky-600 rounded-full text-white font-semibold shadow-lg transition">Explore More ↓</a>
-  </section>
+<section class="band fdeband" id="how"><div class="wrap">
+<h2 class="h2">I work like a forward-deployed engineer: close to the problem, all the way to production.</h2>
+<p class="sub">Most of my projects start from a real workflow, such as complaint routing, bill disputes or SQL access for analysts, and end with something a person can open and use.</p>
+<div class="steps">
+<div class="step"><b>1</b><h3>Find the real problem</h3><p>Sit with the workflow, name the metric that matters, and agree on what good looks like before any model.</p></div>
+<div class="step"><b>2</b><h3>Build the system</h3><p>Agents, retrieval or classic ML, whichever is simplest and reliable, with guardrails and human review where it counts.</p></div>
+<div class="step"><b>3</b><h3>Ship it</h3><p>FastAPI services, Docker, Kubernetes, Vercel and Render, so the result lives outside a notebook.</p></div>
+<div class="step"><b>4</b><h3>Measure and improve</h3><p>Tracing with LangSmith and Langfuse, calibrated thresholds, audits and tests that keep it honest after launch.</p></div>
+</div>
+</div></section>
 
-  <!-- About Section -->
-  <section id="about" class="min-h-screen flex flex-col justify-center px-6 md:px-16 py-16">
-    <h3 class="text-3xl font-semibold text-blue-400 mb-6">About Me</h3>
-    <p class="text-gray-300 leading-relaxed max-w-3xl text-lg">
-        I am an experienced <b>Machine Learning Engineer</b> with 3 years in the AI industry, specializing in delivering scalable models and intelligent automation solutions that <b>drive real-world impact</b>.
-        I have deep expertise in <b>deep learning, Retrieval-Augmented Generation (RAG) systems, and healthcare data applications</b>.
-        I create solutions that effectively bridge structured and unstructured data to generate actionable insights and improve business and clinical outcomes.
-        Continuously driven by innovation, I <b>enjoy building automation pipelines</b> and exploring <b>advanced machine learning architectures</b> to solve complex problems.
-    </p>
-  </section>
+<section class="band" id="work"><div class="wrap">
+<h2 class="h2">Selected work, ranked by what it shows</h2>
+<p class="sub">Hover a project name for a quick preview. Cards marked “Shipped end to end” go from problem to a running app or service.</p>
+<div class="tabs">
+<input type="radio" name="tab" id="t-ai" checked><input type="radio" name="tab" id="t-ml" ><input type="radio" name="tab" id="t-ds" ><input type="radio" name="tab" id="t-sk">
+<div class="bar" role="tablist"><label for="t-ai">AI engineering <small>8</small></label><label for="t-ml">ML engineering <small>4</small></label><label for="t-ds">Data science <small>4</small></label><label for="t-sk">Skills</label></div>
+<section class="panel p-ai"><p class="blurb">Agents, RAG, LLM systems and reinforcement learning, built to run beyond a notebook.</p><div class="cards"><article class="card" style="--i:0">
+<div class="face">
+<div class="top"><span class="rank">01</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">AtlasPilot<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="30" class="ln"/><ellipse cx="60" cy="45" rx="12" ry="30" class="ln"/><path d="M30 45h60M34 30h52M34 60h52" class="ln"/><path d="M38 62 Q60 10 86 34" class="ac dash"/><circle cx="38" cy="62" r="4" class="dot"/><circle cx="86" cy="34" r="4" class="dot pulse"/></svg><em>Multi-agent trip planner, live in production</em></span></h3>
+<p class="kick">Multi-agent trip planner, live in production</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="45" r="30" class="ln"/><ellipse cx="60" cy="45" rx="12" ry="30" class="ln"/><path d="M30 45h60M34 30h52M34 60h52" class="ln"/><path d="M38 62 Q60 10 86 34" class="ac dash"/><circle cx="38" cy="62" r="4" class="dot"/><circle cx="86" cy="34" r="4" class="dot pulse"/></svg></div>
+<p>Describe a trip in plain words. A LangGraph team researches real options, checks weather and budget, drafts a day-by-day plan, reviews its own draft and shows you the destination.</p>
+<div class="mets"><div><b>Vercel + Render</b><span>Live</span></div><div><b>plan, act, self-review</b><span>Agents</span></div><div><b>LangSmith</b><span>Tracing</span></div></div>
+<ul class="stack"><li>LangGraph</li><li>FastAPI</li><li>Next.js 15</li><li>SSE streaming</li><li>LangSmith</li></ul>
+<div class="links"><a href="https://atlas-pilot-multi-agent-ai-trip-pla-six.vercel.app" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/elderflamevandle/AtlasPilot-multi-agent-AI-trip-planner" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:1">
+<div class="face">
+<div class="top"><span class="rank">02</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">Text-to-SQL agentic pipeline<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="12" width="26" height="16" rx="4" class="box"/><rect x="47" y="12" width="26" height="16" rx="4" class="box"/><rect x="84" y="12" width="26" height="16" rx="4" class="box"/><rect x="47" y="58" width="26" height="16" rx="4" class="box ac2"/><path d="M36 20h11M73 20h11M97 28v38H73M47 66H23V28" class="ac dash"/><text x="60" y="49" class="tx">SELECT</text></svg><em>Ask a database a question, get a checked answer and a chart</em></span></h3>
+<p class="kick">Ask a database a question, get a checked answer and a chart</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="10" y="12" width="26" height="16" rx="4" class="box"/><rect x="47" y="12" width="26" height="16" rx="4" class="box"/><rect x="84" y="12" width="26" height="16" rx="4" class="box"/><rect x="47" y="58" width="26" height="16" rx="4" class="box ac2"/><path d="M36 20h11M73 20h11M97 28v38H73M47 66H23V28" class="ac dash"/><text x="60" y="49" class="tx">SELECT</text></svg></div>
+<p>Gatekeeper, schema linker, planner, generator, human approval, executor and a self-correcting retry loop. Pinecone retrieval keeps 100+ table schemas manageable, and a safety scanner blocks destructive SQL.</p>
+<div class="mets"><div><b>4</b><span>Dialects</span></div><div><b>20 classes</b><span>Error taxonomy</span></div><div><b>Llama 3.3 to GPT-4o</b><span>LLM fallback</span></div></div>
+<ul class="stack"><li>LangGraph</li><li>Pinecone</li><li>Groq</li><li>PostgreSQL</li><li>DuckDB</li><li>HITL</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Advanced-text-2-sql-multiagent-workflows" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:2">
+<div class="face">
+<div class="top"><span class="rank">03</span></div>
+<h3 tabindex="0">CortexKG<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 60L45 25L75 55L100 20M45 25L60 75L75 55M20 60L60 75" class="ln"/><circle cx="20" cy="60" r="5" class="dot"/><circle cx="45" cy="25" r="6" class="dot pulse"/><circle cx="75" cy="55" r="5" class="dot"/><circle cx="100" cy="20" r="5" class="dot"/><circle cx="60" cy="75" r="5" class="dot"/></svg><em>Text-to-SQL agent that learns from its own mistakes</em></span></h3>
+<p class="kick">Text-to-SQL agent that learns from its own mistakes</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 60L45 25L75 55L100 20M45 25L60 75L75 55M20 60L60 75" class="ln"/><circle cx="20" cy="60" r="5" class="dot"/><circle cx="45" cy="25" r="6" class="dot pulse"/><circle cx="75" cy="55" r="5" class="dot"/><circle cx="100" cy="20" r="5" class="dot"/><circle cx="60" cy="75" r="5" class="dot"/></svg></div>
+<p>Builds a knowledge graph of a PostgreSQL database, stores past queries and error patterns in pgvector, and feeds what failed before back into the next attempt.</p>
+<div class="mets"><div><b>pgvector</b><span>Memory</span></div><div><b>knowledge graph</b><span>Schema</span></div><div><b>Langfuse</b><span>Tracing</span></div></div>
+<ul class="stack"><li>LangGraph</li><li>PostgreSQL</li><li>pgvector</li><li>Alembic</li><li>Ollama / Groq</li><li>Streamlit</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Text-2-SQL-with-knowledge-graphs" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:3">
+<div class="face">
+<div class="top"><span class="rank">04</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">BillLens<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="35" y="8" width="50" height="74" rx="4" class="box"/><path d="M43 22h34M43 32h26M43 42h34M43 52h20M43 62h30" class="ln"/><circle cx="84" cy="44" r="9" class="ac2f pulse"/><text x="84" y="48" class="tx w">!</text></svg><em>Medical bill audit for patients</em></span></h3>
+<p class="kick">Medical bill audit for patients</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="35" y="8" width="50" height="74" rx="4" class="box"/><path d="M43 22h34M43 32h26M43 42h34M43 52h20M43 62h30" class="ln"/><circle cx="84" cy="44" r="9" class="ac2f pulse"/><text x="84" y="48" class="tx w">!</text></svg></div>
+<p>OCR and a vision LLM read the bill, a deterministic rules engine flags upcoding, duplicates and unbundling, and the app writes a plain-English action plan plus a phone script to dispute it.</p>
+<div class="mets"><div><b>healthcare</b><span>Domain</span></div><div><b>Llama 3.3 70B + Vision</b><span>Model</span></div><div><b>Docker Compose</b><span>Ship</span></div></div>
+<ul class="stack"><li>React</li><li>FastAPI</li><li>MongoDB</li><li>JWT auth</li><li>Together AI</li><li>Docker</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/BillLens" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:4">
+<div class="face">
+<div class="top"><span class="rank">05</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">FinComplaint AI<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 10L90 22V45C90 64 76 76 60 82C44 76 30 64 30 45V22Z" class="box"/><path d="M47 46l9 9 18-20" class="ac dash"/></svg><em>Compliant, explainable complaint triage</em></span></h3>
+<p class="kick">Compliant, explainable complaint triage</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M60 10L90 22V45C90 64 76 76 60 82C44 76 30 64 30 45V22Z" class="box"/><path d="M47 46l9 9 18-20" class="ac dash"/></svg></div>
+<p>Scrubs PII, classifies strictly with human-review routing, retrieves root causes from complaint history, plans remediation grounded through MCP, and runs a compliance audit loop with node-level audit logs.</p>
+<div class="mets"><div><b>CFPB complaints</b><span>Data</span></div><div><b>MCP</b><span>Grounding</span></div><div><b>per-node logs</b><span>Audit</span></div></div>
+<ul class="stack"><li>LangGraph</li><li>MCP</li><li>Groq</li><li>Vector search</li><li>SQLite</li><li>uv</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Consumer-Complaints-Classification-Agentic-Pipeline" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:5">
+<div class="face">
+<div class="top"><span class="rank">06</span></div>
+<h3 tabindex="0">RL-assisted RAG<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><path d="M12 75h96M12 75V10" class="ln"/><path d="M14 70 C34 68 40 50 56 42 S84 18 106 16" class="ac dash"/><path d="M14 72 C40 70 60 60 106 52" class="ln o"/></svg><em>Reward design for retrieval-augmented reasoning</em></span></h3>
+<p class="kick">Reward design for retrieval-augmented reasoning</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M12 75h96M12 75V10" class="ln"/><path d="M14 70 C34 68 40 50 56 42 S84 18 106 16" class="ac dash"/><path d="M14 72 C40 70 60 60 106 52" class="ln o"/></svg></div>
+<p>Extends the GRACE paper with cost-sensitive and hard-gated rewards, compares GRPO and DAPO on HotpotQA with a QASPER stretch, and audits for reward hacking.</p>
+<div class="mets"><div><b>Qwen3-0.6B</b><span>Base</span></div><div><b>GRPO vs DAPO</b><span>Optimizers</span></div><div><b>159 passing</b><span>Tests</span></div></div>
+<ul class="stack"><li>PyTorch</li><li>TRL</li><li>verl</li><li>Transformers</li><li>Hugging Face</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/RL-MSML635-Group-Project" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:6">
+<div class="face">
+<div class="top"><span class="rank">07</span></div>
+<h3 tabindex="0">Agentic medical RAG<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="48" y="14" width="24" height="62" rx="5" class="ac2f"/><rect x="29" y="33" width="62" height="24" rx="5" class="ac2f"/><circle cx="60" cy="45" r="36" class="ac dash"/></svg><em>Routes each medical question to the right source</em></span></h3>
+<p class="kick">Routes each medical question to the right source</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="48" y="14" width="24" height="62" rx="5" class="ac2f"/><rect x="29" y="33" width="62" height="24" rx="5" class="ac2f"/><circle cx="60" cy="45" r="36" class="ac dash"/></svg></div>
+<p>Chooses between a medical Q&amp;A collection, device manuals and live web search, checks relevance and retries before answering.</p>
+<div class="mets"><div><b>3</b><span>Sources</span></div><div><b>ChromaDB</b><span>Store</span></div><div><b>relevance check</b><span>Loop</span></div></div>
+<ul class="stack"><li>LangGraph</li><li>ChromaDB</li><li>pydantic-settings</li><li>Web search</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Agentic_RAG_Using_LangGraph_on_Medical_Data" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:7">
+<div class="face">
+<div class="top"><span class="rank">08</span></div>
+<h3 tabindex="0">Self-grading RAG crew<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><g class="ln"><rect x="12" y="20" width="24" height="24" rx="5"/><rect x="48" y="20" width="24" height="24" rx="5"/><rect x="84" y="20" width="24" height="24" rx="5"/></g><path d="M17 33l5 5 9-10M53 33l5 5 9-10M89 33l5 5 9-10" class="ac dash"/><path d="M24 58h72" class="ln"/><circle cx="60" cy="70" r="7" class="dot pulse"/></svg><em>Five agents that check each other&#x27;s work</em></span></h3>
+<p class="kick">Five agents that check each other&#x27;s work</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><g class="ln"><rect x="12" y="20" width="24" height="24" rx="5"/><rect x="48" y="20" width="24" height="24" rx="5"/><rect x="84" y="20" width="24" height="24" rx="5"/></g><path d="M17 33l5 5 9-10M53 33l5 5 9-10M89 33l5 5 9-10" class="ac dash"/><path d="M24 58h72" class="ln"/><circle cx="60" cy="70" r="7" class="dot pulse"/></svg></div>
+<p>Router, retriever, relevance grader, hallucination grader and answer grader, with a web-search fallback when the answer isn&#x27;t good enough.</p>
+<div class="mets"><div><b>5</b><span>Agents</span></div><div><b>local Ollama</b><span>Runtime</span></div></div>
+<ul class="stack"><li>CrewAI</li><li>LangChain</li><li>Ollama</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/MultiAgent-Workflow-CrewAI" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article></div></section><section class="panel p-ml"><p class="blurb">Models taken past training: calibration, serving, containers and apps people use.</p><div class="cards"><article class="card" style="--i:0">
+<div class="face">
+<div class="top"><span class="rank">01</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">ClariCase<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><circle cx="18" cy="45" r="8" class="dot"/><path d="M26 45C50 45 50 15 76 15M26 45h50M26 45C50 45 50 75 76 75" class="ac dash"/><rect x="78" y="7" width="32" height="16" rx="4" class="box"/><rect x="78" y="37" width="32" height="16" rx="4" class="box ac2"/><rect x="78" y="67" width="32" height="16" rx="4" class="box"/></svg><em>Routes consumer complaints with no dropdowns</em></span></h3>
+<p class="kick">Routes consumer complaints with no dropdowns</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><circle cx="18" cy="45" r="8" class="dot"/><path d="M26 45C50 45 50 15 76 15M26 45h50M26 45C50 45 50 75 76 75" class="ac dash"/><rect x="78" y="7" width="32" height="16" rx="4" class="box"/><rect x="78" y="37" width="32" height="16" rx="4" class="box ac2"/><rect x="78" y="67" width="32" height="16" rx="4" class="box"/></svg></div>
+<p>A hierarchical classifier picks one of 11 support teams, then the issue, with isotonic calibration and one routing threshold frozen before test. Running live on Streamlit.</p>
+<div class="mets"><div><b>84.4%</b><span>Accuracy</span></div><div><b>72.6%</b><span>Macro F1</span></div><div><b>61.5% at 95% precision</b><span>Auto-routed</span></div></div>
+<ul class="stack"><li>scikit-learn</li><li>TF-IDF</li><li>Linear SVM</li><li>Calibration</li><li>Streamlit</li></ul>
+<div class="links"><a href="https://claricase-enmuypbz78oqjgiec98bhw.streamlit.app/" target="_blank" rel="noopener">Live app ↗</a><a href="https://github.com/elderflamevandle/ClariCase" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:1">
+<div class="face">
+<div class="top"><span class="rank">02</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">Invoice intelligence platform<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="12" width="44" height="64" rx="4" class="box"/><path d="M30 26h28M30 36h20M30 46h28" class="ln"/><path d="M72 66l10-14 9 7 13-22" class="ac dash"/><circle cx="104" cy="37" r="4" class="dot pulse"/></svg><em>Freight cost prediction and invoice risk flags</em></span></h3>
+<p class="kick">Freight cost prediction and invoice risk flags</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="22" y="12" width="44" height="64" rx="4" class="box"/><path d="M30 26h28M30 36h20M30 46h28" class="ln"/><path d="M72 66l10-14 9 7 13-22" class="ac dash"/><circle cx="104" cy="37" r="4" class="dot pulse"/></svg></div>
+<p>Predicts expected freight per invoice and flags abnormal invoices for review, served as a FastAPI microservice with a Streamlit front end and a Kubernetes manifest for AWS EKS.</p>
+<div class="mets"><div><b>regression + classifier</b><span>Models</span></div><div><b>FastAPI</b><span>Serve</span></div><div><b>K8s on AWS</b><span>Scale</span></div></div>
+<ul class="stack"><li>FastAPI</li><li>Streamlit</li><li>Docker</li><li>Kubernetes</li><li>AWS EKS</li><li>GridSearchCV</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/invoice-intelligence-platform" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:2">
+<div class="face">
+<div class="top"><span class="rank">03</span></div>
+<h3 tabindex="0">Hierarchical text classification<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="14" r="6" class="dot"/><path d="M60 20L30 44M60 20L90 44M30 44L18 70M30 44L42 70M90 44L78 70M90 44L102 70" class="ln"/><circle cx="30" cy="44" r="5" class="dot"/><circle cx="90" cy="44" r="5" class="dot"/><circle cx="42" cy="72" r="5" class="dot pulse"/><circle cx="18" cy="72" r="4" class="dot o"/><circle cx="78" cy="72" r="4" class="dot o"/><circle cx="102" cy="72" r="4" class="dot o"/></svg><em>Three-level product review taxonomy with BERT</em></span></h3>
+<p class="kick">Three-level product review taxonomy with BERT</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><circle cx="60" cy="14" r="6" class="dot"/><path d="M60 20L30 44M60 20L90 44M30 44L18 70M30 44L42 70M90 44L78 70M90 44L102 70" class="ln"/><circle cx="30" cy="44" r="5" class="dot"/><circle cx="90" cy="44" r="5" class="dot"/><circle cx="42" cy="72" r="5" class="dot pulse"/><circle cx="18" cy="72" r="4" class="dot o"/><circle cx="78" cy="72" r="4" class="dot o"/><circle cx="102" cy="72" r="4" class="dot o"/></svg></div>
+<p>Fine-tunes BERT to place product reviews into a category, sub-category and leaf category in one model.</p>
+<div class="mets"><div><b>3</b><span>Levels</span></div><div><b>BERT</b><span>Model</span></div></div>
+<ul class="stack"><li>PyTorch</li><li>Transformers</li><li>BERT</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Hierarchical_Text_Classification_BERT" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:3">
+<div class="face">
+<div class="top"><span class="rank">04</span><span class="fde">Shipped end to end</span></div>
+<h3 tabindex="0">Telecom churn prediction<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 70A40 40 0 0 1 100 70" class="ln"/><path d="M20 70A40 40 0 0 1 82 37" class="ac dash"/><path d="M60 70L84 44" class="ac2s spin"/><circle cx="60" cy="70" r="5" class="dot"/></svg><em>Model comparison to a usable prediction app</em></span></h3>
+<p class="kick">Model comparison to a usable prediction app</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M20 70A40 40 0 0 1 100 70" class="ln"/><path d="M20 70A40 40 0 0 1 82 37" class="ac dash"/><path d="M60 70L84 44" class="ac2s spin"/><circle cx="60" cy="70" r="5" class="dot"/></svg></div>
+<p>Compares logistic regression, random forest, XGBoost and gradient boosting, tunes the best, and ships a Streamlit app for single and bulk CSV predictions.</p>
+<div class="mets"><div><b>5+</b><span>Models</span></div><div><b>single + bulk</b><span>App</span></div></div>
+<ul class="stack"><li>XGBoost</li><li>scikit-learn</li><li>Streamlit</li><li>Pickle</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Customer-Churn-Prediction" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article></div></section><section class="panel p-ds"><p class="blurb">Turning messy business data into decisions on risk, customers and demand.</p><div class="cards"><article class="card" style="--i:0">
+<div class="face">
+<div class="top"><span class="rank">01</span></div>
+<h3 tabindex="0">Home loan default risk<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="50" width="16" height="26" rx="3" class="bar"/><rect x="40" y="38" width="16" height="38" rx="3" class="bar"/><rect x="64" y="24" width="16" height="52" rx="3" class="bar ac2"/><rect x="88" y="12" width="16" height="64" rx="3" class="bar ac2"/></svg><em>Probability of default for lender decisions</em></span></h3>
+<p class="kick">Probability of default for lender decisions</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="16" y="50" width="16" height="26" rx="3" class="bar"/><rect x="40" y="38" width="16" height="38" rx="3" class="bar"/><rect x="64" y="24" width="16" height="52" rx="3" class="bar ac2"/><rect x="88" y="12" width="16" height="64" rx="3" class="bar ac2"/></svg></div>
+<p>Uses the Home Credit dataset to find what drives default and sorts applicants into risk tiers with logistic regression, decision trees and gradient boosting.</p>
+<div class="mets"><div><b>PD + risk tiers</b><span>Output</span></div><div><b>credit risk</b><span>Domain</span></div></div>
+<ul class="stack"><li>pandas</li><li>scikit-learn</li><li>Gradient boosting</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Credit-Risk-Modelling_Probabilty-of-default" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:1">
+<div class="face">
+<div class="top"><span class="rank">02</span></div>
+<h3 tabindex="0">Customer segmentation<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><g class="dot"><circle cx="28" cy="30" r="4"/><circle cx="36" cy="22" r="4"/><circle cx="22" cy="40" r="4"/><circle cx="38" cy="36" r="4"/></g><g class="ac2f"><circle cx="82" cy="26" r="4"/><circle cx="92" cy="34" r="4"/><circle cx="78" cy="38" r="4"/></g><g class="dot o"><circle cx="58" cy="66" r="4"/><circle cx="66" cy="74" r="4"/><circle cx="52" cy="76" r="4"/><circle cx="70" cy="62" r="4"/></g><circle cx="32" cy="32" r="18" class="ac dash"/><circle cx="62" cy="70" r="16" class="ac dash"/></svg><em>Who buys what, and how to reach them</em></span></h3>
+<p class="kick">Who buys what, and how to reach them</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><g class="dot"><circle cx="28" cy="30" r="4"/><circle cx="36" cy="22" r="4"/><circle cx="22" cy="40" r="4"/><circle cx="38" cy="36" r="4"/></g><g class="ac2f"><circle cx="82" cy="26" r="4"/><circle cx="92" cy="34" r="4"/><circle cx="78" cy="38" r="4"/></g><g class="dot o"><circle cx="58" cy="66" r="4"/><circle cx="66" cy="74" r="4"/><circle cx="52" cy="76" r="4"/><circle cx="70" cy="62" r="4"/></g><circle cx="32" cy="32" r="18" class="ac dash"/><circle cx="62" cy="70" r="16" class="ac dash"/></svg></div>
+<p>Clusters products and customers from purchase history, then trains classifiers so new customers land in the right segment.</p>
+<div class="mets"><div><b>clustering + classification</b><span>Method</span></div></div>
+<ul class="stack"><li>scikit-learn</li><li>K-means</li><li>pandas</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Customer-Segmentation" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:2">
+<div class="face">
+<div class="top"><span class="rank">03</span></div>
+<h3 tabindex="0">Traffic volume forecasting<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 60 Q20 20 32 50 T56 46 T80 38 T104 24" class="ac dash"/><path d="M80 38 T104 24" class="ln o"/><path d="M8 80h104" class="ln"/></svg><em>Time series for congestion planning</em></span></h3>
+<p class="kick">Time series for congestion planning</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 60 Q20 20 32 50 T56 46 T80 38 T104 24" class="ac dash"/><path d="M80 38 T104 24" class="ln o"/><path d="M8 80h104" class="ln"/></svg></div>
+<p>Decomposes junction traffic data and forecasts volume so congestion can be planned for ahead of time.</p>
+<div class="mets"><div><b>time series</b><span>Method</span></div></div>
+<ul class="stack"><li>statsmodels</li><li>pandas</li><li>matplotlib</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Traffic-Forecast---Time-Series-Analysis" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article><article class="card" style="--i:3">
+<div class="face">
+<div class="top"><span class="rank">04</span></div>
+<h3 tabindex="0">Movie recommendation engine<span class="peek"><svg class="art big" viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="12" width="18" height="18" rx="3" class="box ac2"/><rect x="38" y="12" width="18" height="18" rx="3" class="box"/><rect x="62" y="12" width="18" height="18" rx="3" class="box"/><rect x="86" y="12" width="18" height="18" rx="3" class="box ac2"/><rect x="14" y="36" width="18" height="18" rx="3" class="box"/><rect x="38" y="36" width="18" height="18" rx="3" class="box"/><rect x="62" y="36" width="18" height="18" rx="3" class="box ac2"/><rect x="86" y="36" width="18" height="18" rx="3" class="box"/><rect x="14" y="60" width="18" height="18" rx="3" class="box"/><rect x="38" y="60" width="18" height="18" rx="3" class="box ac2"/><rect x="62" y="60" width="18" height="18" rx="3" class="box"/><rect x="86" y="60" width="18" height="18" rx="3" class="box"/></svg><em>Collaborative plus content-based filtering</em></span></h3>
+<p class="kick">Collaborative plus content-based filtering</p>
+<div class="thumb"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><rect x="14" y="12" width="18" height="18" rx="3" class="box ac2"/><rect x="38" y="12" width="18" height="18" rx="3" class="box"/><rect x="62" y="12" width="18" height="18" rx="3" class="box"/><rect x="86" y="12" width="18" height="18" rx="3" class="box ac2"/><rect x="14" y="36" width="18" height="18" rx="3" class="box"/><rect x="38" y="36" width="18" height="18" rx="3" class="box"/><rect x="62" y="36" width="18" height="18" rx="3" class="box ac2"/><rect x="86" y="36" width="18" height="18" rx="3" class="box"/><rect x="14" y="60" width="18" height="18" rx="3" class="box"/><rect x="38" y="60" width="18" height="18" rx="3" class="box ac2"/><rect x="62" y="60" width="18" height="18" rx="3" class="box"/><rect x="86" y="60" width="18" height="18" rx="3" class="box"/></svg></div>
+<p>Blends rating patterns with TF-IDF similarity on genres and titles to give personal suggestions.</p>
+<div class="mets"><div><b>hybrid recommender</b><span>Method</span></div></div>
+<ul class="stack"><li>TF-IDF</li><li>cosine similarity</li><li>pandas</li></ul>
+<div class="links"><a href="https://github.com/elderflamevandle/Movie-Recommendation-Engine" target="_blank" rel="noopener">Code ↗</a></div>
+</div></article></div></section><section class="panel p-sk"><p class="blurb">What I reach for, grouped by the job it does.</p><div class="skills"><div class="sg"><h3>Agents and LLMs</h3><ul class="chips"><li>LangGraph</li><li>LangChain</li><li>CrewAI</li><li>RAG</li><li>MCP</li><li>Human-in-the-loop</li><li>Pinecone</li><li>ChromaDB</li><li>pgvector</li><li>Groq</li><li>Ollama</li><li>Hugging Face</li><li>TRL / verl</li><li>LangSmith</li><li>Langfuse</li></ul></div><div class="sg"><h3>Machine learning</h3><ul class="chips"><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>XGBoost</li><li>Transformers / BERT</li><li>Calibration</li><li>Time series</li><li>Recommenders</li><li>OpenCV</li></ul></div><div class="sg"><h3>Deploy and operate</h3><ul class="chips"><li>FastAPI</li><li>Docker</li><li>Kubernetes</li><li>AWS</li><li>GCP</li><li>Azure</li><li>Vercel</li><li>Render</li><li>MLflow</li><li>Airflow</li><li>GitHub Actions</li><li>Grafana</li></ul></div><div class="sg"><h3>Data</h3><ul class="chips"><li>Python</li><li>SQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Neo4j</li><li>Redis</li><li>Snowflake</li><li>Dataiku</li><li>pandas</li></ul></div><div class="sg"><h3>Product surfaces</h3><ul class="chips"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Streamlit</li><li>Server-sent events</li></ul></div></div></section>
+</div>
+</div></section>
 
-  <!-- Projects Section - Advanced Cards with Tooltip on Title -->
-  <section id="projects" class="min-h-screen px-6 md:px-16 py-16 bg-gradient-to-t from-gray-900 to-slate-900">
-    <h3 class="text-3xl font-semibold text-blue-400 mb-10">Featured Projects</h3>
-    <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-2 gap-20"></div>
-  </section>
+<section class="band fdeband" id="xp"><div class="wrap">
+<h2 class="h2">Experience and education</h2>
+<div class="xp">
+<div class="job"><div><h3>Tesco</h3><p class="where">Agentic AI · India</p></div><ul><li>Built agentic AI solutions that <b>recovered over £10M in revenue</b>.</li><li>Took AI from idea to production inside a large retail business.</li></ul></div>
+<div class="job"><div><h3>Novo Nordisk</h3><p class="where">Data Science intern, Integrated Insights · Plainsboro, NJ</p></div><ul><li>Audited an enrollment forecasting pipeline and built <b>backtesting validation</b> for it.</li><li>Worked in Dataiku and Snowflake with classical ML and forecasting methods.</li></ul></div>
+<div class="job"><div><h3>University of Maryland</h3><p class="where">MS, Applied Machine Learning · College Park</p></div><ul><li><b>3.95 GPA.</b> Coursework projects in RL for RAG, LLM serving optimization and NLP routing.</li><li>Built a deep-learning ECG classifier for arrhythmia detection with <b>96% recall</b>.</li></ul></div>
+<div class="job"><div><h3>IIT Jodhpur</h3><p class="where">B.Tech, Mechanical Engineering</p></div><ul><li>Systems thinking from turbines to transformers: define the problem, measure it, build for reliable operation.</li></ul></div>
+</div>
+</div></section>
 
-  <!-- Work Experience -->
-  <section id="work" class="min-h-screen px-6 md:px-16 py-16">
-    <h3 class="text-3xl font-semibold text-blue-400 mb-10">Work Experience</h3>
-    <div id="work-exp-list" class="space-y-8"></div>
-  </section>
+<footer id="contact"><div class="wrap">
+<h2 class="h2">Have a problem that needs an AI engineer on site?</h2>
+<p>I'm looking for AI engineering, ML engineering and forward-deployed roles, and I'm open to relocating.</p>
+<p><a class="mail" href="mailto:chaitanyabagul07@gmail.com">chaitanyabagul07@gmail.com</a></p>
+<div class="btns"><a class="btn p" href="https://www.linkedin.com/in/chaitanya-bagul-664720300/" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn s" href="https://github.com/elderflamevandle" target="_blank" rel="noopener">GitHub ↗</a></div>
+<small>Built by Chaitanya Bagul.</small>
+</div></footer>
 
-  <!-- Skills Section -->
-  <section id="skills" class="min-h-screen px-6 md:px-16 py-16 bg-gradient-to-b from-gray-900 to-slate-900">
-    <h3 class="text-3xl font-semibold text-blue-400 mb-10">Skills</h3>
-    <div id="skills-grid" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4"></div>
-  </section>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 3D network in the hero
+const cv=document.getElementById('net'),cx=cv.getContext('2d');
+const N=90,pts=[];
+for(let i=0;i<N;i++){const t=Math.acos(1-2*(i+.5)/N),p=Math.PI*(1+Math.sqrt(5))*i;pts.push([Math.sin(t)*Math.cos(p),Math.sin(t)*Math.sin(p),Math.cos(t)])}
+const edges=[];
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const d=Math.hypot(pts[i][0]-pts[j][0],pts[i][1]-pts[j][1],pts[i][2]-pts[j][2]);if(d<.42)edges.push([i,j])}
+let W=0,H=0,ay=0,ax=-.3,tx=0,ty=0,t0=0;
+const size=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const stage=cv.parentElement;
+stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+stage.addEventListener('pointerleave',()=>{tx=ty=0});
+const draw=t=>{
+ if(!reduce)ay+=.0035;const ry=ay+tx*1.2,rx=ax+ty*.9;
+ const R=Math.min(W,H)*.42,cxm=W/2,cym=H/2,P=[];
+ for(const [x,y,z] of pts){let x1=x*Math.cos(ry)+z*Math.sin(ry),z1=-x*Math.sin(ry)+z*Math.cos(ry);let y1=y*Math.cos(rx)-z1*Math.sin(rx),z2=y*Math.sin(rx)+z1*Math.cos(rx);const s=2.6/(2.6-z2);P.push([cxm+x1*R*s,cym+y1*R*s,z2,s])}
+ cx.clearRect(0,0,W,H);
+ for(const [i,j] of edges){const a=P[i],b=P[j],o=.12+.3*((a[2]+b[2])/2+1)/2;cx.strokeStyle=`rgba(255,255,255,${o})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+ const k=Math.floor(t/120)%edges.length;
+ for(let m=0;m<6;m++){const [i,j]=edges[(k+m*37)%edges.length],a=P[i],b=P[j],f=(t%1200)/1200;cx.fillStyle='hsl('+((m*60+t/9)%360)+' 95% 64%)';cx.beginPath();cx.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,3,0,7);cx.fill()}
+ for(const p of P){cx.fillStyle=p[2]>0?'#fff':'rgba(255,255,255,.45)';cx.beginPath();cx.arc(p[0],p[1],1.4+p[2]*1.4+1,0,7);cx.fill()}
+ if(!reduce)requestAnimationFrame(draw);
+};
+requestAnimationFrame(draw);
+if(reduce)setTimeout(()=>draw(0),50);
 
-  <!-- Current Work Section -->
-  <section id="current" class="min-h-screen px-6 md:px-16 py-16">
-    <h3 class="text-3xl font-semibold text-blue-400 mb-6">What I'm Working On</h3>
-    <div class="glass p-6 rounded-2xl max-w-4xl">
-      <p class="text-gray-300 leading-relaxed">
-        Currently developing a <b>multi-agent system</b> integrating <b>Ollama LLMs</b> and <b>ChromaDB</b> for contextual data retrieval,
-        enabling hybrid query answering over speech, text, and document datasets.
-        Working on optimizing agent communication, memory, and retrieval relevance for enterprise-scale deployments.
-      </p>
-    </div>
-  </section>
+// 3D tilt on project cards
+if(!reduce&&matchMedia('(hover:hover)').matches){
+ document.querySelectorAll('.face').forEach(f=>{
+  f.addEventListener('pointermove',e=>{const r=f.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;f.style.setProperty('--ry',(x-.5)*14+'deg');f.style.setProperty('--rx',(.5-y)*12+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')});
+  f.addEventListener('pointerleave',()=>{f.style.setProperty('--ry','0deg');f.style.setProperty('--rx','0deg')});
+ });
+}
+// ===== reactive triangular mesh =====
+let PAL={};
+const readPal=()=>{const s=getComputedStyle(document.documentElement);PAL={line:s.getPropertyValue('--m-line'),dot:s.getPropertyValue('--m-dot'),hot:s.getPropertyValue('--m-hot'),hline:s.getPropertyValue('--h-line'),hdot:s.getPropertyValue('--h-dot'),hhot:s.getPropertyValue('--h-hot'),base:parseFloat(s.getPropertyValue('--m-base'))||.1,bdot:parseFloat(s.getPropertyValue('--m-bdot'))||.16}};
+readPal();
+const rgba=(v,a)=>{const p=String(v).trim().split(/[\s,]+/);return 'rgba('+p[0]+','+p[1]+','+p[2]+','+a+')'};
 
-  <!-- Footer -->
-  <footer class="text-center py-6 text-gray-500 text-sm border-t border-gray-700">
-    © 2025 Chaitanya Bagul. Built with using Tailwind CSS.
-  </footer>
+function makeMesh(cv,o){
+ const g=cv.getContext('2d');
+ let W=0,H=0,cols=0,rows=0,gap=0,nd=[],eg=[],px=-1e5,py=-1e5,act=0,aim=0,t=0;
+ function build(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  if(r.width<2||r.height<2){W=0;return}
+  W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
+  gap=W<700?o.gap*1.25:o.gap;
+  cols=Math.ceil(W/gap)+2;rows=Math.ceil(H/gap)+2;nd=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const bx=(i-.5)*gap+(Math.random()-.5)*gap*.5,by=(j-.5)*gap+(Math.random()-.5)*gap*.5;
+   nd.push({bx:bx,by:by,x:bx,y:by,k:0,ph:Math.random()*6.283,sp:.25+Math.random()*.6,am:gap*.15});
+  }
+  eg=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   const a=j*cols+i;
+   if(i+1<cols)eg.push([a,a+1]);
+   if(j+1<rows)eg.push([a,a+cols]);
+   if(i+1<cols&&j+1<rows)eg.push([a,a+cols+1]);
+  }
+ }
+ function draw(){
+  if(!W){build();if(!W)return}
+  act+=(aim-act)*.09;
+  const R=o.r,hot=o.hot(),line=o.line(),dot=o.dot();
+  const bse=typeof o.base==='function'?o.base():o.base,bdt=typeof o.baseDot==='function'?o.baseDot():o.baseDot;
+  g.clearRect(0,0,W,H);
+  for(let n,q=0;q<nd.length;q++){n=nd[q];
+   const x=n.bx+Math.cos(t*n.sp+n.ph)*n.am,y=n.by+Math.sin(t*n.sp*1.3+n.ph)*n.am;
+   const dx=px-x,dy=py-y,d=Math.sqrt(dx*dx+dy*dy);
+   let k=d<R?1-d/R:0;k*=k*act;n.k=k;n.x=x+dx*k*.24;n.y=y+dy*k*.24;
+  }
+  if(act>.02){
+   for(let j=0;j+1<rows;j++)for(let i=0;i+1<cols;i++){
+    const a=nd[j*cols+i],b=nd[j*cols+i+1],c=nd[(j+1)*cols+i],e=nd[(j+1)*cols+i+1];
+    const kk=(a.k+b.k+c.k+e.k)*.25;if(kk<.05)continue;
+    g.fillStyle=rgba(hot,(kk*.13).toFixed(3));
+    g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.lineTo(e.x,e.y);g.lineTo(c.x,c.y);g.closePath();g.fill();
+   }
+  }
+  g.lineWidth=1;g.beginPath();
+  const warm=[];
+  for(let p,q=0;q<eg.length;q++){p=eg[q];
+   const a=nd[p[0]],b=nd[p[1]],k=a.k>b.k?a.k:b.k;
+   if(k>.08){warm.push([a,b,k]);continue}
+   g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);
+  }
+  g.strokeStyle=rgba(line,bse);g.stroke();
+  for(let w,q=0;q<warm.length;q++){w=warm[q];
+   g.strokeStyle=w[2]>.3?rgba(hot,Math.min(.95,bse+w[2]*.85).toFixed(3)):rgba(line,Math.min(.95,bse+w[2]*.7).toFixed(3));
+   g.lineWidth=1+w[2]*1.4;
+   g.beginPath();g.moveTo(w[0].x,w[0].y);g.lineTo(w[1].x,w[1].y);g.stroke();
+  }
+  g.beginPath();
+  const warmN=[];
+  for(let n,q=0;q<nd.length;q++){n=nd[q];
+   if(n.k>.12){warmN.push(n);continue}
+   g.moveTo(n.x+o.rad,n.y);g.arc(n.x,n.y,o.rad,0,6.284);
+  }
+  g.fillStyle=rgba(dot,bdt);g.fill();
+  for(let n,q=0;q<warmN.length;q++){n=warmN[q];
+   g.fillStyle=n.k>.35?rgba(hot,Math.min(1,.35+n.k).toFixed(3)):rgba(dot,Math.min(1,bdt+n.k*.9).toFixed(3));
+   g.beginPath();g.arc(n.x,n.y,o.rad+n.k*3,0,6.284);g.fill();
+   if(n.k>.5){g.strokeStyle=rgba(hot,((n.k-.5)*.5).toFixed(3));g.lineWidth=1;g.beginPath();g.arc(n.x,n.y,o.rad+n.k*9,0,6.284);g.stroke()}
+  }
+  if(act>.05){
+   const gr=g.createRadialGradient(px,py,0,px,py,R*.6);
+   gr.addColorStop(0,rgba(hot,(.14*act).toFixed(3)));gr.addColorStop(1,rgba(hot,0));
+   g.fillStyle=gr;g.fillRect(px-R*.6,py-R*.6,R*1.2,R*1.2);
+  }
+ }
+ new ResizeObserver(()=>{build();if(reduce)draw()}).observe(cv);
+ return{draw:draw,build:build,at:(x,y,on)=>{px=x;py=y;aim=on?1:0},tick:v=>{t=v}};
+}
 
-  <!-- Interactive Script -->
-  <script>
-    // Featured GitHub Project Links (replace these with your actual repo URLs)
-    const githubLinks = [
-      "https://github.com/elderflamevandle/Hierarchical_Text_Classification_BERT",
-      "https://github.com/elderflamevandle/MLPipeline-Multi-Agent-System",
-      "https://github.com/elderflamevandle/Llama2_multi_csv_chat",
-      "https://github.com/elderflamevandle/coal-market-trends-analyzer",
-      "https://github.com/elderflamevandle/FlightPricePrediction",
-      "https://github.com/elderflamevandle/Reinforcement-Enhanced-Emotion-Classification",
-      "https://github.com/elderflamevandle/Customer-Segmentation",
-      "https://github.com/elderflamevandle/EDA-Covid-19-India-Statewise-Analysis"
-    ];
-    // Projects Data
-    const projects = [
-      { title: "Hierarchical_Text_Classification_BERT", desc: "This project implements a hierarchical text classification model for product reviews using BERT. It classifies reviews into three levels of categories (Cat1, Cat2, Cat3) based on the review text." },
-      { title: "MLPipeline Multi Agent System", desc: "This repository contains a Python script for a machine learning pipeline that utilizes multi-agent collaboration to perform classification and regression tasks on datasets." },
-      { title: "Multi CSV Chat App", desc: "The MultiCSV Chat App is a Python application that allows you to chat with multiple CSV documents for World Happiness Dataset from year 2015- 2019. You can ask questions about the CSVs using natural language, and the application will provide relevant responses based on the content of the documents." },
-      { title: "Coal Market Trends Analyzer", desc: "This project implements an advanced LLM query processing system that combines document analysis and news retrieval to provide comprehensive insights for procurement strategies using Generative AI." },
-      { title: "Flight Fare Price Prediction", desc: " Flight Price prediction with the help of Regression models in ML." },
-      { title: "Reinforcement Enhanced Emotion Classification", desc: "Reinforcement Learning used along with traditional Machine Learning to classify emotions in person with the help of images." },
-      { title: "Cusomter Segmentation", desc: "Customer Segmentation using ML models to analyze purchase behavior, cluster products and customers, and classify customer groups. Enables targeted marketing and personalized experiences to improve business outcomes and customer satisfaction." },
-      { title: "EDA - Covid 19 India State Wise Analysis", desc: "EDA on Covid data based on India Region." }
-    ];
+const pageMesh=makeMesh(document.getElementById('mesh'),{gap:31,r:210,base:()=>PAL.base,baseDot:()=>PAL.bdot,rad:1,
+ line:()=>PAL.line,dot:()=>PAL.dot,hot:()=>PAL.hot});
+const heroEl=document.querySelector('.hero'),spotEl=document.querySelector('.hero .spot');
+const heroMesh=makeMesh(document.getElementById('hmesh'),{gap:25,r:230,base:.12,baseDot:.26,rad:1.1,
+ line:()=>PAL.hline,dot:()=>PAL.hdot,hot:()=>PAL.hhot});
 
-    // Work Experience Data
-    const workExp = [
-      {
-        company: "Tesco Private Limited",
-        role: "Decision Scientist", duration: "Sept 2024 - Jul 2025",
-        bullets: ["Applied generative AI techniques using OpenAI, Falcon, llamaparse, and Langchain to develop a solution within the MUMS tool that matched Tesco products with competitor offerings, achieving 80% recall and supporting effective price optimization",
-        "Designed and implemented a multiclass text classification model leveraging BERT embeddings and machine learning algorithms to categorize UK customer reviews with 90% accuracy, showcasing robust experimental design and statistical data analysis skills.",
-        "Developed and deployed Python scripts utilizing xlwings to streamline ETL processes for over 50 financial reports, decreasing reporting errors by 35% and conserving 10 hours per report."]
-      },
+let T=0,pending=false;
+const renderAll=()=>{pageMesh.tick(T);heroMesh.tick(T);pageMesh.draw();heroMesh.draw()};
+const loop=()=>{T+=.012;renderAll();requestAnimationFrame(loop)};
+if(!reduce)requestAnimationFrame(loop);else{renderAll();setTimeout(renderAll,80)}
 
-      {
-        company: "Scikiq Data Private Limited",
-        role: "Associate Data Scientist", duration: "Jan 2024 - May 2024",
-        bullets: [
-          "Built a multimodal Retrieval-Augmented Generation (RAG) system on PDFs, implementing efficient document retrieval mechanisms that reduced LLM hallucination rates by 7% and improved recall of relevant documents by 10%.",
-          "Engineered fully automated AI pipeline utilizing agentic system function calls, enabling end-to-end data collection, preprocessing, model building with AutoML and model hosting over S3 bucket; increased accuracy by an average of 10%.",
-          "Devised a novel fine-tuning approach using LoRA and QLoRA for LLMs, processing over 12,000 samples, leading to a 25% increase in accuracy and edge-friendly model deployment.",
-          "Clustered ECG Signals into respective morphologies using DB-SCAN Clustering while implementing a custom tracking method, to limit clusters and images within each cluster that gave more than 95% accuracy"
-        ]
-      },
+addEventListener('pointermove',e=>{
+ pageMesh.at(e.clientX,e.clientY,true);
+ const r=heroEl.getBoundingClientRect(),hx=e.clientX-r.left,hy=e.clientY-r.top;
+ const inside=hy>-120&&hy<r.height+120;
+ heroMesh.at(hx,hy,inside);
+ spotEl.style.setProperty('--sx',hx+'px');spotEl.style.setProperty('--sy',hy+'px');
+ spotEl.style.setProperty('--so',inside?1:0);
+ if(reduce&&!pending){pending=true;requestAnimationFrame(()=>{pending=false;renderAll()})}
+},{passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')pageMesh.at(e.clientX,e.clientY,true)},{passive:true});
+addEventListener('blur',()=>{pageMesh.at(-1e5,-1e5,false);heroMesh.at(-1e5,-1e5,false);spotEl.style.setProperty('--so',0)});
+document.addEventListener('pointerleave',()=>{pageMesh.at(-1e5,-1e5,false);heroMesh.at(-1e5,-1e5,false);spotEl.style.setProperty('--so',0)});
+addEventListener('resize',()=>{pageMesh.build();heroMesh.build()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',readPal);
+new MutationObserver(readPal).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 
-      {
-        company: "Innominds Software Private Limited",
-        role: "Jr Data Scientist", duration: "Jun 2022 – Jan 2024",
-        bullets: [
-          "Collaborated with the ECG analytics team, executed data preprocessing to eliminate noise from ECG signals, improving data qualityscores by 25% and aiding efficient analysis.", 
-          "Achieved accuracy of over 90% on test data and 70% -80% on unseen data using 1D ECG Signal Model with self-attention layers.",
-          "Attained a recall of Positive Class approximately close to 96% for Arrhythmia detection using Multi-modal fusion approach that combines three modified ECG images with unique feature to form 3 color channel image.",
-          ""
-        ]
-      }
-    ];
-
-    // Skills
-    const skills = [
-      "Python","LangChain","CrewAI","PyTorch","TensorFlow","Scikit-learn","Deep Learning","Machine Learning","NLP",
-      "Generative AI","ChromaDB","Qdrant","FAISS","OpenAI API","Ollama","Flask","FastAPI","AWS S3","AWS SageMaker",
-      "Pandas","NumPy","SQL","PyCaret","Hugging Face","Transformers","Data Preprocessing","Feature Engineering",
-      "Prompt Engineering","Streamlit","Git"
-    ];
-
-    // Project Cards - Advanced, Tooltip beside Title
-    const projectGrid = document.getElementById('project-grid');
-    projects.forEach((proj, idx) => {
-      const card = document.createElement('div');
-      card.className = 'glass p-7 rounded-3xl shadow-xl transition hover:scale-105 hover:shadow-2xl relative flex flex-col gap-3 items-start';
-      card.innerHTML = `
-         <div class="flex items-center relative mt-1">
-            <span tabindex="0" class="project-title text-white font-semibold text-lg inline-block cursor-pointer hover:text-blue-300 focus:outline-none">
-              ${proj.title}
-            </span>
-            <div class="tooltip" style="margin-left:8px;">
-              <div class="font-semibold text-blue-300 mb-1">${proj.title}</div>
-              <div class="mb-2 text-gray-200">${proj.desc}</div>
-              <a href="${githubLinks[idx]}" class="github-btn" target="_blank" rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" width="22" height="22" class="mr-1" viewBox="0 0 24 24"><path d="M12,.297c-6.63,0-12,5.373-12,12,0,5.303,3.438,9.8,8.205,11.387.6,.113.82-.258.82-.577,0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.334-1.754-1.334-1.754-1.091-.746,.084-.729,.084-.729,1.205,.084,1.838,1.238,1.838,1.238,1.07,1.834,2.809,1.304,3.495.997.108-.776,.418-1.305,.762-1.606-2.665-.305-5.466-1.332-5.466-5.93,0-1.312.469-2.381,1.236-3.221-.124-.303-.535-1.527.117-3.176,0,0,1.008-.323,3.3,1.23.96-.267,1.98-.399,3-.404,1.02,.005,2.04,.137,3,.404,2.289-1.553,3.295-1.23,3.295-1.23,.653,1.649.242,2.873.119,3.176.77,.84,1.235,1.909,1.235,3.221,0,4.61-2.807,5.624-5.479,5.921,.43,.372,.823,1.102,.823,2.222,0,1.606-.014,2.896-.014,3.286,0,.322,.216,.694,.825,.576,4.765-1.587,8.2-6.084,8.2-11.387,0-6.627-5.373-12-12-12Z"/></svg>
-                GitHub
-              </a>
-            </div>
-         </div>
-         <div class="mt-3 px-1 text-gray-400 text-sm font-medium">${proj.desc.slice(0,54)}...</div>
-      `;
-      projectGrid.appendChild(card);
-    });
-
-    // Keyboard accessibility for tooltip
-    setTimeout(function() {
-      document.querySelectorAll('.project-title').forEach(title => {
-        title.addEventListener('blur', function() {
-          this.nextElementSibling.style.opacity = 0;
-        });
-        title.addEventListener('focus', function() {
-          this.nextElementSibling.style.opacity = 1;
-        });
-      });
-    }, 500);
-
-    // Render Work Experience
-    const workList = document.getElementById('work-exp-list');
-    workExp.forEach(exp => {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'glass p-6 rounded-2xl shadow-lg';
-      wrapper.innerHTML = `
-        <h4 class="text-2xl font-semibold text-white mb-2">${exp.company}</h4>
-        <p class="text-gray-400 mb-2 italic">Role: ${exp.role} | Duration: ${exp.duration}</p>
-        <ul class="list-disc pl-6 text-gray-300 text-sm space-y-1">
-          ${exp.bullets.map(b => `<li>${b}</li>`).join('')}
-        </ul>
-      `;
-      workList.appendChild(wrapper);
-    });
-
-    // Render Skills
-    const skillsGrid = document.getElementById('skills-grid');
-    skills.forEach(sk => {
-      const box = document.createElement('div');
-      box.className = 'glass text-center py-3 rounded-xl text-[1rem] font-semibold hover:bg-blue-500 hover:text-white transition shadow hover:scale-105';
-      box.innerText = sk;
-      skillsGrid.appendChild(box);
-    });
-  </script>
+// remember tab
+const tabs=document.querySelectorAll('.tabs>input');
+try{const s=localStorage.getItem('pf-tab');if(s&&document.getElementById(s))document.getElementById(s).checked=true}catch(e){}
+tabs.forEach(i=>i.addEventListener('change',()=>{try{localStorage.setItem('pf-tab',i.id)}catch(e){}}));
+}
+</script>
 </body>
 </html>
-
